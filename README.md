@@ -16,7 +16,7 @@
 
 ## At a glance
 
-| | |
+| Impact | |
 |---|---|
 | **10 years** | building production software |
 | **5 years** | leading engineering teams |
@@ -37,14 +37,13 @@
 
 ```mermaid
 flowchart LR
-    A[Ticket] --> B[Risk tier<br/>P0 to P3]
-    B --> C[Task contract<br/>scope + acceptance]
-    C --> D[AI agent<br/>implements]
-    D --> E[Cross-model<br/>code review]
-    E -->|findings| D
-    E --> F{Fail-closed<br/>release gate}
-    F -->|pass| G[Production]
-    F -->|block| C
+    A[Ticket] --> B[Risk tier +<br/>task contract]
+    B --> C[AI agent<br/>implements]
+    C --> D[Cross-model<br/>review]
+    D -->|findings| C
+    D --> E{Fail-closed<br/>release gate}
+    E -->|block| B
+    E -->|pass| F[Production]
 ```
 
 Every change gets a risk tier and a written contract. One model writes, a different model reviews, and the release gate blocks by default until the evidence is there.
